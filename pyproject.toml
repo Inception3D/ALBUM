@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "album"
+version = "0.1.0"
+description = "ALBUM: Asset Localization By Unified Matching"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.3.0",
+    "torchvision",
+    "numpy",
+    "pillow",
+    "omegaconf",
+    "hydra-core",
+    "fvcore",
+    "timm",
+    "einops",
+    "scipy",
+    "pyyaml",
+    "tqdm",
+    "addict",
+    "safetensors",
+    "huggingface-hub",
+]
+
+[project.urls]
+Homepage = "https://gaohchen.github.io/ALBUM/"
+Paper = "https://arxiv.org/abs/2612.39740"
+Repository = "https://github.com/Inception3D/ALBUM"
+Weights = "https://huggingface.co/Infinite888/ALBUM"
+Dataset = "https://huggingface.co/datasets/Infinite888/ALBUM-Dataset"
+
+[project.optional-dependencies]
+train = [
+    "wandb",
+    "trimesh",
+    "open3d",
+]
+scene-gen = [
+    "shapely",
+    "orjson",
+    "opencv-python",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["album*"]

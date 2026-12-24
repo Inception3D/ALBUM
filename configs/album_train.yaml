@@ -1,0 +1,1164 @@
+data:
+  train:
+    _target_: data.benchmark_mixed.BenchmarkMixedLoader
+    num_workers: 2
+    max_img_per_gpu: 24
+    shuffle: true
+    pin_memory: false
+    persistent_workers: false
+    prefetch_factor: 2
+    common_config:
+      reference_candidates: true
+      reference_candidate_count: 20
+      reference_asset_split_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/asset_split.json
+      reference_hard_negative_fraction: 0.5
+      reference_hard_neighbors_path: /home/huachen/projects/Instant3D-dynamic-reference-bank/outputs/ase_reference_bank/front_hard_neighbors.pt
+      asset_balanced_probability: 0.0
+      fix_img_num: -1
+      require_multi_view: true
+      fix_aspect_ratio: 1.0
+      inside_random: false
+      img_size: 224
+      patch_size: 14
+      crop_source_size: null
+      img_nums:
+      - 4
+      - 8
+      augs:
+        aspects:
+        - 1.0
+        - 1.0
+        color_jitter:
+          brightness: 0.2
+          contrast: 0.2
+          saturation: 0.1
+          hue: 0.0
+          p: 0.8
+        gray_scale: false
+        gau_blur: false
+        background:
+          enabled: true
+          color_jitter: null
+          gray_scale: false
+          gray_scale_p: 0.3
+          gau_blur: false
+          gau_blur_p: 0.5
+          blur_kernel_size: 11
+          blur_sigma:
+          - 0.1
+          - 3.0
+          solarize: false
+          solarize_p: 0.3
+          solarize_threshold: 0.5
+          noise_std: 0.0
+          noise_p: 0.0
+          random_background_p: 0.0
+          random_background_mix:
+          - 1.0
+          - 1.0
+          random_background_grid_size: 8
+          foreground_dilate_pixels: 2
+      num_instances_per_scene: 4
+      layout_world_fix: Rx+90
+      support_view_search_window_mult: 5
+      support_view_min_visible_instances: 3
+      instance_min_pixels: 200
+      instance_edge_margin: 4
+      instance_edge_override_pixels: 1000
+      instance_meta_cache_dir: /home/huachen/projects/Instant3D-codebook/ASE_front_fix_20261027/release/instance_meta
+      camera_meta_cache_dir: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/camera_meta
+      mask_visibility_cache_dir: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/mask_visibility_v2
+      selectable_bank_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/ase_selectable_query_bank_v1.pt
+      selectable_filter_level: code
+      selectable_hierarchy_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_DepthEXR_Random20K_20260908/artifacts/ase_meshpoints_hierarchy_geomv2_t12.pt
+      min_train_selectable_scenes_per_code: 0
+      hard_query_probability: 0.0
+      prompt_point_mode: uniform
+      prompt_point_center_fraction: 0.8
+      scene_id_map_cache_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/scene_index.pt
+      reference_candidate_scope: targets
+      support_view_sampling: random_covisible
+    dataset:
+      _target_: data.benchmark_mixed.BenchmarkMixedDataset
+      libraries:
+      - dataset:
+          _target_: data.composed_dataset.ComposedDataset
+          dataset_configs:
+          - _target_: data.datasets.ase.ASEDataset
+            split: train
+            min_num_images: 4
+            codebook_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/artifacts/ase_lookup.pt
+            split_cache_file: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/split_map.pt
+            ASE_DIR: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/rendering/ase
+            scan_skip_file: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/missing_id_skip.json
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+        common_config:
+          reference_candidates: true
+          reference_candidate_count: 20
+          reference_asset_split_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/asset_split.json
+          reference_hard_negative_fraction: 0.5
+          reference_hard_neighbors_path: /home/huachen/projects/Instant3D-dynamic-reference-bank/outputs/ase_reference_bank/front_hard_neighbors.pt
+          asset_balanced_probability: 0.0
+          fix_img_num: -1
+          require_multi_view: true
+          fix_aspect_ratio: 1.0
+          inside_random: false
+          img_size: 224
+          patch_size: 14
+          crop_source_size: null
+          img_nums:
+          - 4
+          - 8
+          augs:
+            aspects:
+            - 1.0
+            - 1.0
+            color_jitter:
+              brightness: 0.2
+              contrast: 0.2
+              saturation: 0.1
+              hue: 0.0
+              p: 0.8
+            gray_scale: false
+            gau_blur: false
+            background:
+              enabled: true
+              color_jitter: null
+              gray_scale: false
+              gray_scale_p: 0.3
+              gau_blur: false
+              gau_blur_p: 0.5
+              blur_kernel_size: 11
+              blur_sigma:
+              - 0.1
+              - 3.0
+              solarize: false
+              solarize_p: 0.3
+              solarize_threshold: 0.5
+              noise_std: 0.0
+              noise_p: 0.0
+              random_background_p: 0.0
+              random_background_mix:
+              - 1.0
+              - 1.0
+              random_background_grid_size: 8
+              foreground_dilate_pixels: 2
+          num_instances_per_scene: 4
+          layout_world_fix: Rx+90
+          support_view_search_window_mult: 5
+          support_view_min_visible_instances: 3
+          instance_min_pixels: 200
+          instance_edge_margin: 4
+          instance_edge_override_pixels: 1000
+          instance_meta_cache_dir: /home/huachen/projects/Instant3D-codebook/ASE_front_fix_20261027/release/instance_meta
+          camera_meta_cache_dir: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/camera_meta
+          mask_visibility_cache_dir: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/mask_visibility_v2
+          selectable_bank_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/ase_selectable_query_bank_v1.pt
+          selectable_filter_level: code
+          selectable_hierarchy_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_DepthEXR_Random20K_20260908/artifacts/ase_meshpoints_hierarchy_geomv2_t12.pt
+          min_train_selectable_scenes_per_code: 0
+          hard_query_probability: 0.0
+          prompt_point_mode: uniform
+          prompt_point_center_fraction: 0.8
+          scene_id_map_cache_path: /home/huachen/projects/Instant3D-codebook/ASE_V26_Fov70_256_Training_20261009/merged_ase/scene_index.pt
+          reference_candidate_scope: targets
+          support_view_sampling: random_covisible
+      - dataset:
+          _target_: data.composed_dataset.ComposedDataset
+          dataset_configs:
+          - _target_: data.datasets.internscenes.InternScenesDataset
+            split: train
+            INTERNSCENES_DIR: /home/share/Dataset/3D_scene/Internscenes_LightRenderings_Pano2Perspect/rendering/scannet
+            codebook_path: /home/share/huachen/ase_full_internscenes_transfer_20260920/internscenes_lookup.pt
+            split_cache_file: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/internscenes_all_uiddedup_split_coverage.pt
+            min_num_images: 4
+            scene_id_map_cache_path: /home/share/huachen/mixed_libraries_holdout_20260922/scannet_scene_index.pt
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+          - _target_: data.datasets.internscenes.InternScenesDataset
+            split: train
+            INTERNSCENES_DIR: /home/share/Dataset/3D_scene/Internscenes_LightRenderings_Pano2Perspect/rendering/3rscan
+            codebook_path: /home/share/huachen/ase_full_internscenes_transfer_20260920/internscenes_lookup.pt
+            split_cache_file: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/internscenes_all_uiddedup_split_coverage.pt
+            min_num_images: 4
+            scene_id_map_cache_path: /home/share/huachen/mixed_libraries_holdout_20260922/3rscan_scene_index.pt
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+          - _target_: data.datasets.internscenes.InternScenesDataset
+            split: train
+            INTERNSCENES_DIR: /home/share/Dataset/3D_scene/Internscenes_LightRenderings_Pano2Perspect/rendering/matterport3d
+            codebook_path: /home/share/huachen/ase_full_internscenes_transfer_20260920/internscenes_lookup.pt
+            split_cache_file: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/internscenes_all_uiddedup_split_coverage.pt
+            min_num_images: 4
+            scene_id_map_cache_path: /home/share/huachen/mixed_libraries_holdout_20260922/matterport3d_scene_index.pt
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+          - _target_: data.datasets.internscenes.InternScenesDataset
+            split: train
+            INTERNSCENES_DIR: /home/share/Dataset/3D_scene/Internscenes_LightRenderings_Pano2Perspect/rendering/arkitscenes
+            codebook_path: /home/share/huachen/ase_full_internscenes_transfer_20260920/internscenes_lookup.pt
+            split_cache_file: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/internscenes_all_uiddedup_split_coverage.pt
+            min_num_images: 4
+            scene_id_map_cache_path: /home/share/huachen/mixed_libraries_holdout_20260922/arkitscenes_scene_index.pt
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+        common_config:
+          reference_candidates: true
+          reference_candidate_count: 20
+          reference_asset_split_path: /home/share/huachen/mixed_libraries_holdout_20260922/asset_split_1.json
+          reference_hard_negative_fraction: 0.5
+          reference_hard_neighbors_path: null
+          asset_balanced_probability: 0.0
+          fix_img_num: -1
+          require_multi_view: true
+          fix_aspect_ratio: 1.0
+          inside_random: false
+          img_size: 224
+          patch_size: 14
+          crop_source_size: null
+          img_nums:
+          - 4
+          - 8
+          augs:
+            aspects:
+            - 1.0
+            - 1.0
+            color_jitter:
+              brightness: 0.2
+              contrast: 0.2
+              saturation: 0.1
+              hue: 0.0
+              p: 0.8
+            gray_scale: false
+            gau_blur: false
+            background:
+              enabled: true
+              color_jitter: null
+              gray_scale: false
+              gray_scale_p: 0.3
+              gau_blur: false
+              gau_blur_p: 0.5
+              blur_kernel_size: 11
+              blur_sigma:
+              - 0.1
+              - 3.0
+              solarize: false
+              solarize_p: 0.3
+              solarize_threshold: 0.5
+              noise_std: 0.0
+              noise_p: 0.0
+              random_background_p: 0.0
+              random_background_mix:
+              - 1.0
+              - 1.0
+              random_background_grid_size: 8
+              foreground_dilate_pixels: 2
+          num_instances_per_scene: 4
+          layout_world_fix: Rx+90
+          support_view_search_window_mult: 5
+          support_view_min_visible_instances: 3
+          instance_min_pixels: 200
+          instance_edge_margin: 4
+          instance_edge_override_pixels: 1000
+          instance_meta_cache_dir: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/instance_meta
+          camera_meta_cache_dir: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/camera_meta
+          mask_visibility_cache_dir: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/mask_visibility_v2
+          selectable_bank_path: /home/huachen/projects/Instant3D-codebook/Internscenes_LightRenderings_Pano2Perspect/internscenes_selectable_query_bank_v1.pt
+          selectable_filter_level: code
+          selectable_hierarchy_path: /home/huachen/projects/Instant3D-instance-debug-codebook/training/codebooks/internscenes_all_uiddedup_meshpoints_hierarchy3_geomv2_t12.pt
+          min_train_selectable_scenes_per_code: 0
+          hard_query_probability: 0.0
+          prompt_point_mode: uniform
+          prompt_point_center_fraction: 0.8
+          reference_candidate_scope: targets
+          support_view_sampling: random_covisible
+      - dataset:
+          _target_: data.composed_dataset.ComposedDataset
+          dataset_configs:
+          - _target_: data.datasets.ase.ASEDataset
+            split: train
+            ASE_DIR: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/rendering/worldsimready
+            min_num_images: 4
+            codebook_path: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/worldsimready_lookup.pt
+            split_cache_file: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/split_map.pt
+            scan_skip_file: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/missing_id_skip.json
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+        common_config:
+          reference_candidates: true
+          reference_candidate_count: 20
+          reference_asset_split_path: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/asset_split.json
+          reference_hard_negative_fraction: 0.5
+          reference_hard_neighbors_path: null
+          asset_balanced_probability: 0.0
+          fix_img_num: -1
+          require_multi_view: true
+          fix_aspect_ratio: 1.0
+          inside_random: false
+          img_size: 224
+          patch_size: 14
+          crop_source_size: null
+          img_nums:
+          - 4
+          - 8
+          augs:
+            aspects:
+            - 1.0
+            - 1.0
+            color_jitter:
+              brightness: 0.2
+              contrast: 0.2
+              saturation: 0.1
+              hue: 0.0
+              p: 0.8
+            gray_scale: false
+            gau_blur: false
+            background:
+              enabled: true
+              color_jitter: null
+              gray_scale: false
+              gray_scale_p: 0.3
+              gau_blur: false
+              gau_blur_p: 0.5
+              blur_kernel_size: 11
+              blur_sigma:
+              - 0.1
+              - 3.0
+              solarize: false
+              solarize_p: 0.3
+              solarize_threshold: 0.5
+              noise_std: 0.0
+              noise_p: 0.0
+              random_background_p: 0.0
+              random_background_mix:
+              - 1.0
+              - 1.0
+              random_background_grid_size: 8
+              foreground_dilate_pixels: 2
+          num_instances_per_scene: 4
+          layout_world_fix: identity
+          support_view_search_window_mult: 5
+          support_view_min_visible_instances: 3
+          instance_min_pixels: 200
+          instance_edge_margin: 4
+          instance_edge_override_pixels: 1000
+          instance_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/instance_meta
+          camera_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/camera_meta
+          mask_visibility_cache_dir: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/mask_visibility_v2
+          selectable_bank_path: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/worldsimready_selectable_query_bank_v1.pt
+          selectable_filter_level: code
+          selectable_hierarchy_path: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/worldsimready_hierarchy.pt
+          min_train_selectable_scenes_per_code: 0
+          hard_query_probability: 0.0
+          prompt_point_mode: uniform
+          prompt_point_center_fraction: 0.8
+          scene_id_map_cache_path: /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/scene_index.pt
+          reference_candidate_scope: targets
+          support_view_sampling: random_covisible
+      - dataset:
+          _target_: data.composed_dataset.ComposedDataset
+          dataset_configs:
+          - _target_: data.datasets.ase.ASEDataset
+            split: train
+            ASE_DIR: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/rendering/scenesmith
+            min_num_images: 4
+            codebook_path: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/scenesmith_lookup.pt
+            split_cache_file: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/split_map.pt
+            scan_skip_file: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/missing_id_skip.json
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+        common_config:
+          reference_candidates: true
+          reference_candidate_count: 20
+          reference_asset_split_path: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/asset_split.json
+          reference_hard_negative_fraction: 0.5
+          reference_hard_neighbors_path: null
+          asset_balanced_probability: 0.0
+          fix_img_num: -1
+          require_multi_view: true
+          fix_aspect_ratio: 1.0
+          inside_random: false
+          img_size: 224
+          patch_size: 14
+          crop_source_size: null
+          img_nums:
+          - 4
+          - 8
+          augs:
+            aspects:
+            - 1.0
+            - 1.0
+            color_jitter:
+              brightness: 0.2
+              contrast: 0.2
+              saturation: 0.1
+              hue: 0.0
+              p: 0.8
+            gray_scale: false
+            gau_blur: false
+            background:
+              enabled: true
+              color_jitter: null
+              gray_scale: false
+              gray_scale_p: 0.3
+              gau_blur: false
+              gau_blur_p: 0.5
+              blur_kernel_size: 11
+              blur_sigma:
+              - 0.1
+              - 3.0
+              solarize: false
+              solarize_p: 0.3
+              solarize_threshold: 0.5
+              noise_std: 0.0
+              noise_p: 0.0
+              random_background_p: 0.0
+              random_background_mix:
+              - 1.0
+              - 1.0
+              random_background_grid_size: 8
+              foreground_dilate_pixels: 2
+          num_instances_per_scene: 4
+          layout_world_fix: identity
+          support_view_search_window_mult: 5
+          support_view_min_visible_instances: 3
+          instance_min_pixels: 200
+          instance_edge_margin: 4
+          instance_edge_override_pixels: 1000
+          instance_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/_semantic_front_review_20261027/release/artifacts/instance_meta
+          camera_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/camera_meta
+          mask_visibility_cache_dir: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/mask_visibility_v2
+          selectable_bank_path: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/scenesmith_selectable_query_bank_v1.pt
+          selectable_filter_level: code
+          selectable_hierarchy_path: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/scenesmith_hierarchy.pt
+          min_train_selectable_scenes_per_code: 0
+          hard_query_probability: 0.0
+          prompt_point_mode: uniform
+          prompt_point_center_fraction: 0.8
+          scene_id_map_cache_path: /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/artifacts/scene_index.pt
+          reference_candidate_scope: targets
+          support_view_sampling: random_covisible
+      - dataset:
+          _target_: data.composed_dataset.ComposedDataset
+          dataset_configs:
+          - _target_: data.datasets.ase.ASEDataset
+            split: train
+            ASE_DIR: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/rendering/procthor10k
+            min_num_images: 4
+            codebook_path: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/procthor10k_lookup.pt
+            split_cache_file: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/split_map.pt
+            scan_skip_file: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/missing_id_skip.json
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+        common_config:
+          reference_candidates: true
+          reference_candidate_count: 20
+          reference_asset_split_path: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/asset_split.json
+          reference_hard_negative_fraction: 0.5
+          reference_hard_neighbors_path: null
+          asset_balanced_probability: 0.0
+          fix_img_num: -1
+          require_multi_view: true
+          fix_aspect_ratio: 1.0
+          inside_random: false
+          img_size: 224
+          patch_size: 14
+          crop_source_size: null
+          img_nums:
+          - 4
+          - 8
+          augs:
+            aspects:
+            - 1.0
+            - 1.0
+            color_jitter:
+              brightness: 0.2
+              contrast: 0.2
+              saturation: 0.1
+              hue: 0.0
+              p: 0.8
+            gray_scale: false
+            gau_blur: false
+            background:
+              enabled: true
+              color_jitter: null
+              gray_scale: false
+              gray_scale_p: 0.3
+              gau_blur: false
+              gau_blur_p: 0.5
+              blur_kernel_size: 11
+              blur_sigma:
+              - 0.1
+              - 3.0
+              solarize: false
+              solarize_p: 0.3
+              solarize_threshold: 0.5
+              noise_std: 0.0
+              noise_p: 0.0
+              random_background_p: 0.0
+              random_background_mix:
+              - 1.0
+              - 1.0
+              random_background_grid_size: 8
+              foreground_dilate_pixels: 2
+          num_instances_per_scene: 4
+          layout_world_fix: identity
+          support_view_search_window_mult: 5
+          support_view_min_visible_instances: 3
+          instance_min_pixels: 200
+          instance_edge_margin: 4
+          instance_edge_override_pixels: 1000
+          instance_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/instance_meta
+          camera_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/camera_meta
+          mask_visibility_cache_dir: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/mask_visibility_v2
+          selectable_bank_path: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/procthor10k_selectable_query_bank_v1.pt
+          selectable_filter_level: code
+          selectable_hierarchy_path: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/procthor10k_hierarchy.pt
+          min_train_selectable_scenes_per_code: 0
+          hard_query_probability: 0.0
+          prompt_point_mode: uniform
+          prompt_point_center_fraction: 0.8
+          scene_id_map_cache_path: /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/scene_index.pt
+          reference_candidate_scope: targets
+          support_view_sampling: random_covisible
+      - dataset:
+          _target_: data.composed_dataset.ComposedDataset
+          dataset_configs:
+          - _target_: data.datasets.ase.ASEDataset
+            split: train
+            ASE_DIR: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/rendering/robocasa
+            min_num_images: 4
+            codebook_path: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/robocasa_lookup.pt
+            split_cache_file: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/split_map.pt
+            scan_skip_file: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/missing_id_skip.json
+            scene_archive_index: /home/huachen/projects/Instant3D-codebook/Instance3R_scene_archive_index_20261028
+        common_config:
+          reference_candidates: true
+          reference_candidate_count: 20
+          reference_asset_split_path: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/asset_split.json
+          reference_hard_negative_fraction: 0.5
+          reference_hard_neighbors_path: null
+          asset_balanced_probability: 0.0
+          fix_img_num: -1
+          require_multi_view: true
+          fix_aspect_ratio: 1.0
+          inside_random: false
+          img_size: 224
+          patch_size: 14
+          crop_source_size: null
+          img_nums:
+          - 4
+          - 8
+          augs:
+            aspects:
+            - 1.0
+            - 1.0
+            color_jitter:
+              brightness: 0.2
+              contrast: 0.2
+              saturation: 0.1
+              hue: 0.0
+              p: 0.8
+            gray_scale: false
+            gau_blur: false
+            background:
+              enabled: true
+              color_jitter: null
+              gray_scale: false
+              gray_scale_p: 0.3
+              gau_blur: false
+              gau_blur_p: 0.5
+              blur_kernel_size: 11
+              blur_sigma:
+              - 0.1
+              - 3.0
+              solarize: false
+              solarize_p: 0.3
+              solarize_threshold: 0.5
+              noise_std: 0.0
+              noise_p: 0.0
+              random_background_p: 0.0
+              random_background_mix:
+              - 1.0
+              - 1.0
+              random_background_grid_size: 8
+              foreground_dilate_pixels: 2
+          num_instances_per_scene: 4
+          layout_world_fix: Rx+90
+          support_view_search_window_mult: 5
+          support_view_min_visible_instances: 3
+          instance_min_pixels: 200
+          instance_edge_margin: 4
+          instance_edge_override_pixels: 1000
+          instance_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/instance_meta
+          camera_meta_cache_dir: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/camera_meta
+          mask_visibility_cache_dir: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/mask_visibility_v2
+          selectable_bank_path: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/robocasa_selectable_query_bank_v1.pt
+          selectable_filter_level: code
+          selectable_hierarchy_path: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/robocasa_hierarchy.pt
+          min_train_selectable_scenes_per_code: 0
+          hard_query_probability: 0.0
+          prompt_point_mode: uniform
+          prompt_point_center_fraction: 0.8
+          scene_id_map_cache_path: /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/scene_index.pt
+          reference_candidate_scope: targets
+          support_view_sampling: random_covisible
+      scene_manifest: /home/huachen/training_runs/samv224_giant_frozen_f4_decoder49m12_l12_6libs_rgb_tar_8gpu_200k_20261030/inputs/scene_epoch_manifest.json
+      prepared_libraries:
+      - bank: 6
+        manifest: /home/share/huachen/training_preparations/scan2cad_fixed4_canonical256_20261104_v2/query_manifest.json
+      reserved_scannet_scenes:
+      - scene0011
+      - scene0015
+      - scene0019
+      - scene0025
+      - scene0030
+      - scene0046
+      - scene0050
+      - scene0063
+      - scene0064
+      - scene0077
+      - scene0081
+      - scene0084
+      - scene0086
+      - scene0088
+      - scene0095
+      - scene0100
+      - scene0131
+      - scene0139
+      - scene0144
+      - scene0146
+      - scene0149
+      - scene0153
+      - scene0164
+      - scene0169
+      - scene0187
+      - scene0193
+      - scene0196
+      - scene0203
+      - scene0207
+      - scene0208
+      - scene0217
+      - scene0221
+      - scene0222
+      - scene0231
+      - scene0246
+      - scene0249
+      - scene0251
+      - scene0256
+      - scene0257
+      - scene0277
+      - scene0278
+      - scene0300
+      - scene0304
+      - scene0307
+      - scene0314
+      - scene0316
+      - scene0328
+      - scene0329
+      - scene0334
+      - scene0338
+      - scene0342
+      - scene0343
+      - scene0351
+      - scene0353
+      - scene0354
+      - scene0355
+      - scene0356
+      - scene0357
+      - scene0377
+      - scene0378
+      - scene0382
+      - scene0389
+      - scene0406
+      - scene0412
+      - scene0414
+      - scene0423
+      - scene0426
+      - scene0427
+      - scene0430
+      - scene0432
+      - scene0435
+      - scene0441
+      - scene0458
+      - scene0461
+      - scene0462
+      - scene0474
+      - scene0488
+      - scene0490
+      - scene0494
+      - scene0496
+      - scene0500
+      - scene0518
+      - scene0527
+      - scene0535
+      - scene0549
+      - scene0550
+      - scene0552
+      - scene0553
+      - scene0558
+      - scene0559
+      - scene0565
+      - scene0568
+      - scene0574
+      - scene0575
+      - scene0578
+      - scene0580
+      - scene0583
+      - scene0591
+      - scene0593
+      - scene0595
+      - scene0598
+      - scene0599
+      - scene0606
+      - scene0607
+      - scene0608
+      - scene0609
+      - scene0616
+      - scene0618
+      - scene0621
+      - scene0629
+      - scene0633
+      - scene0643
+      - scene0644
+      - scene0645
+      - scene0647
+      - scene0648
+      - scene0651
+      - scene0652
+      - scene0653
+      - scene0655
+      - scene0658
+      - scene0660
+      - scene0663
+      - scene0664
+      - scene0665
+      - scene0670
+      - scene0671
+      - scene0678
+      - scene0684
+      - scene0685
+      - scene0686
+      - scene0689
+      - scene0690
+      - scene0693
+      - scene0695
+      - scene0696
+      - scene0697
+      - scene0699
+      - scene0700
+      - scene0701
+      - scene0702
+      - scene0704
+      prepared_view_pool: /home/share/huachen/training_preparations/real_random_views_20261104
+      active_banks:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+    seed: 42
+    resume_start_step: 0
+    instance_count_range:
+    - 1
+    - 8
+    reference_prefetch_batches: 3
+    scene_epoch_cpu_checks: true
+    micro_batches_per_epoch: 2717
+    instance_count_repeats: 1
+    library_sampling: scene_epoch
+  val:
+    _target_: data.mixed_libraries.FrozenPanelLoader
+    panel: /home/huachen/projects/Instant3D-codebook/ASE_front_fix_20261027/release/panel_val
+    max_img_per_gpu: 4
+    num_workers: 0
+    prompt_point_mode: center
+    prompt_point_center_fraction: 0.8
+exp_name: album_train
+img_size: 224
+num_workers: 2
+seed_value: 42
+patch_size: 14
+val_epoch_freq: 0
+val_step_freq: 1000
+val_on_start: true
+train_max_img_per_gpu: 24
+val_max_img_per_gpu: 4
+gradient_accumulation_steps: 1
+limit_train_batches: 2717
+limit_val_batches: 100000
+max_train_steps: 200000
+logging:
+  log_dir: outputs/album_train/logs
+  log_reference_attention: false
+  log_visuals: true
+  log_visual_frequency:
+    n_samples: 4
+    train: 1000
+    val: 1
+  log_freq: 20
+  log_level_primary: INFO
+  log_level_secondary: WARNING
+  all_ranks: false
+  wandb_writer:
+    _target_: train_utils.wandb_writer.WandBLogger
+    project: ALBUM
+    name: album_train
+    mode: online
+    tags:
+    - album
+    - canonical256
+    - unified_matching
+    metric_profile: layout_datasets
+    resume: allow
+    _convert_: all
+    dir: outputs/album_train/wandb
+    allow_val_change: true
+  scalar_keys_to_log:
+    train:
+      keys_to_log:
+      - loss
+      - acc_classification
+      - loss_layout
+      - loss_layout_center
+      - loss_layout_scale
+      - loss_layout_meshl1
+    val:
+      keys_to_log:
+      - loss
+      - acc_classification
+      - loss_layout
+      - loss_layout_center
+      - loss_layout_scale
+      - loss_layout_meshl1
+      - layout_selected_loss
+  mask_visual_max_instances: 4
+  group_metric_frequency: 20
+  predicted_layout_only: true
+checkpoint:
+  save_dir: outputs/album_train/checkpoints
+  save_freq: 0
+  resume_checkpoint_path: /home/share/huachen/backups/A100_20261128/baselines/BASELINE_A100_196000.pt
+  resume_model_only: false
+  strict: true
+  best_classification_metric: acc_classification
+  best_layout_metric: loss_layout
+  save_code_snapshot: true
+  recovery_save_steps: []
+  pretrained_backbone_manifest: /home/huachen/.cache/da3/DA3-GIANT-1.1-from-nested/extraction.json
+loss:
+  _target_: loss.MultitaskLoss
+  mask:
+    weight: 0.2
+    dice_weight: 1.0
+    bce_weight: 1.0
+  layout:
+    weight: 2.0
+    center_weight: 1.0
+    scale_weight: 1.0
+    rot_weight: 0.0
+    rot_geodesic_weight: 0.0
+    pose_chamfer_weight: 2.0
+    pose_chamfer_clamp: .inf
+    pose_chamfer_mode: symmin_l1
+    pose_chamfer_decouple_rt: true
+    target_frame: gt
+    can_points_source: codebook
+    codebook_points_path:
+      '0': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/ase/canonical_points.pt
+      '1': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/internscenes/canonical_points.pt
+      '2': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/worldsimready/canonical_points.pt
+      '3': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/scenesmith/canonical_points.pt
+      '4': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/procthor/canonical_points.pt
+      '5': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/robocasa/canonical_points.pt
+      '6': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/scan2cad/canonical_points.pt
+    codebook_points_subsample: 256
+    center_loss_type: smooth_l1
+    center_huber_beta: 0.25
+    pose_search:
+      base_weight: 0.5
+      refine_weight: 1.0
+      rank_weight: 0.05
+      refine_top_k: 2
+      rank_error_gap: 0.005
+      rank_margin: 0.1
+      rank_loss: set_ce
+      score_temperature: 1.0
+      asymmetric_error_gap: 0.001
+      refine_symmetry_equivalents: true
+    pose_symmetry_allow_tilt: false
+    pose_symmetry_table_path:
+      '0': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/ase/symmetry.pt
+      '1': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/internscenes/symmetry.pt
+      '2': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/worldsimready/symmetry.pt
+      '3': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/scenesmith/symmetry.pt
+      '4': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/procthor/symmetry.pt
+      '5': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/robocasa/symmetry.pt
+      '6': /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed/scan2cad/symmetry.pt
+    return_instance_metrics: true
+  cross_scene: null
+  classifier:
+    weight: 1.0
+    leaf_weight: 1.0
+    codebook_path: null
+    hierarchy_path: null
+    label_smoothing: 0.0
+    diversity_weight: 0.0
+    flat_weight: 0.0
+    hier_level_weights:
+      category: 0.0
+      geom_subtype: 0.0
+optim:
+  backbone_freeze_fraction: 0.0
+  optimizer:
+    _target_: torch.optim.AdamW
+    lr: 0.0001
+    weight_decay: 0.05
+  frozen_module_names:
+  - backbone
+  - head
+  - cam_dec
+  - cam_enc
+  - sam_image_encoder
+  - reference_encoder.vit
+  - instance_latent_decoder.samv_instance.prompt_encoder
+  amp:
+    enabled: true
+    amp_dtype: bfloat16
+  gradient_clip:
+    _target_: train_utils.gradient_clip.GradientClipper
+    configs:
+    - module_name:
+      - instance_latent_decoder.input_proj
+      - instance_latent_decoder.norm
+      - instance_latent_decoder.samv_instance
+      max_norm: 5.0
+      norm_type: 2
+    - module_name:
+      - instance_latent_decoder.reference_candidates
+      max_norm: 15.0
+      norm_type: 2
+    - module_name:
+      - reference_encoder
+      max_norm: 1.0
+      norm_type: 2
+    - module_name:
+      - instance_latent_decoder.layout_query_tokens
+      - instance_latent_decoder.proj_
+      - instance_latent_decoder.layout_decoder
+      - instance_latent_decoder.layout_head
+      - instance_latent_decoder.layout_click_pose
+      max_norm: 15.0
+      norm_type: 2
+    - module_name:
+      - instance_latent_decoder.pose_search
+      max_norm: 5.0
+      norm_type: 2
+  options:
+    lr:
+    - param_names:
+      - instance_latent_decoder.samv_instance.mask_decoder.*
+      scheduler:
+        _target_: fvcore.common.param_scheduler.CompositeParamScheduler
+        schedulers:
+        - _target_: fvcore.common.param_scheduler.LinearParamScheduler
+          start_value: 1.0e-07
+          end_value: 3.3333333333333335e-05
+        - _target_: fvcore.common.param_scheduler.CosineParamScheduler
+          start_value: 3.3333333333333335e-05
+          end_value: 1.0e-07
+        lengths:
+        - 0.018
+        - 0.982
+        interval_scaling:
+        - rescaled
+        - rescaled
+    - scheduler:
+        _target_: fvcore.common.param_scheduler.CompositeParamScheduler
+        schedulers:
+        - _target_: fvcore.common.param_scheduler.LinearParamScheduler
+          start_value: 1.0e-07
+          end_value: 0.0001
+        - _target_: fvcore.common.param_scheduler.CosineParamScheduler
+          start_value: 0.0001
+          end_value: 1.0e-07
+        lengths:
+        - 0.018
+        - 0.982
+        interval_scaling:
+        - rescaled
+        - rescaled
+    weight_decay:
+    - scheduler:
+        _target_: fvcore.common.param_scheduler.ConstantParamScheduler
+        value: 0.05
+  scheduler_step_span: 200000
+max_epochs: 74
+model:
+  _target_: album.cfg.create_object
+  config:
+    __object__:
+      path: album.model.album
+      name: ALBUM
+      args: as_params
+    net:
+      __object__:
+        path: album.model.dinov2.dinov2
+        name: ALBUMVisionBackbone
+        args: as_params
+      name: vitg
+      out_layers:
+      - 19
+      - 27
+      - 33
+      - 39
+      alt_start: 13
+      qknorm_start: 13
+      rope_start: 13
+      cat_token: true
+    head:
+      __object__:
+        path: album.model.dualdpt
+        name: ALBUMDenseHead
+        args: as_params
+      dim_in: 3072
+      output_dim: 2
+      features: 256
+      out_channels:
+      - 256
+      - 512
+      - 1024
+      - 1024
+    cam_enc:
+      __object__:
+        path: album.model.cam_enc
+        name: ALBUMCameraEncoder
+        args: as_params
+      dim_out: 1536
+    cam_dec:
+      __object__:
+        path: album.model.cam_dec
+        name: ALBUMCameraDecoder
+        args: as_params
+      dim_in: 3072
+    instance_feature_dim: 3072
+    codebook_n_codes: 6961
+    cls_reference_bank_path:
+      '0': /home/huachen/projects/Instant3D-codebook/ASE_front_fix_20261027/release/reference/bank_0.meta.pt
+      '1': /home/share/huachen/training_resumes/20261023_disk_full/reference_manifests/bank_1.meta.pt
+      '2': /home/share/public_nas/Dataset/3D_scene/worldsimready-home-instance3r/artifacts/reference/bank_2.meta.pt
+      '3': /home/share/public_nas/Dataset/3D_scene/scenesmith_instance3r/_semantic_front_review_20261027/release/artifacts/reference/bank_3.meta.pt
+      '4': /home/share/public_nas/Dataset/3D_scene/procthor10k_instance3r/artifacts/reference/bank_0.meta.pt
+      '5': /home/share/public_nas/Dataset/3D_scene/robocasa/v1/artifacts/reference/bank_robocasa.meta.pt
+      '6': /home/share/huachen/training_preparations/benchmark_mixed_scan2cad_scannetpp_20261103/scan2cad/reference/bank_6_rgb.meta.pt
+    cls_reference_feature_dim: 384
+    n_layout_tokens: 10
+    instance_decoder_layers: 12
+    cls_sam_num_views: 8
+    cls_sam_attention_downsample_rate: 2
+    cls_point_crop_scales: []
+    cls_point_crop_size: 112
+    classification_candidate_count: 20
+    layout_gradient_checkpointing: false
+    layout_center_init:
+    - 0.0
+    - 0.0
+    - 0.0
+    layout_scale_init: 0.50108
+    layout_rot6d_init:
+    - 1.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+    layout_shape_projection_path: null
+    layout_shape_projection_res: 256
+    layout_shape_projection_patch: 32
+    layout_shape_projection_encoder_layers: 3
+    reference_matching_mode: pairwise_rgb
+    reference_grid_side: 4
+    reference_pair_layers: 12
+    reference_pair_chunk_size: 0
+    reference_pair_checkpointing: false
+    reference_memory_mode: full_scene_click
+    reference_scoring_mode: attention
+    reference_encoder_init: pretrained
+    reference_encoder_chunk_size: 0
+    reference_encoder_checkpointing: false
+    point_crop_gradient_checkpointing: false
+    reference_pooling: attention
+    reference_view_encoding: direction
+    layout_conditioning_mode: click_match
+    instance_feature_index: -1
+    samv:
+      source_path: /home/huachen/projects/aha-3d/external/sam3
+      checkpoint_path: /home/share/public_nas/pretrained/sam3.1/sam3.1_multiplex.pt
+      image_chunk_size: 0
+      instance_chunk_size: 0
+      recognition_tokens: 8
+      gradient_checkpointing: false
+      mask_bias_strength: 0.0
+      mask_probability_floor: 0.05
+      refinement_dim: 768
+      refinement_layers: 4
+      fusion_hidden_dim: 1536
+    reference_iterative_matching: false
+    instance_decoder_dim: 768
+    reference_patch_cache: /home/huachen/training_runs/samv224_giant_decoder49_8libs_scan2cad_scannetpp_mix50_b7_7gpu_200k_20261103/reference_patches/rgb
+    layout_memory_mode: shared_instance
+    pose_search:
+      num_candidates: 12
+      width: 256
+      layers: 2
+      heads: 8
+      tokens_per_candidate: 4
+      max_refine_degrees: 20.0
+    backbone_gradient_checkpointing: false
+    camera_supervision: false
+    layout_projection_enabled: true
+    reference_matcher_architecture: decoder49
+    layout_query_protocol: canonical_rgb_xyz_direction_vit3_v1
+    canonical_layout_cache: /home/share/huachen/training_preparations/canonical256_white_8libs_20261104/packed
+    canonical_layout_asset_conditioning: gt_train_predicted_eval_v1
+    anchor_relative_click_pose: true
+distributed:
+  backend: nccl
+  find_unused_parameters: false
+  timeout_mins: 120
+  gradient_as_bucket_view: true
+  bucket_cap_mb: 25
+  broadcast_buffers: false
+cuda:
+  cudnn_deterministic: false
+  cudnn_benchmark: false
+  allow_tf32: true
+  launch_blocking: false
+layout_train_conditioning: gt
+real_validation:
+  enabled: true
+  panel: /home/huachen/projects/Instant3D-codebook/ASE_front_fix_20261027/release/real_validation/panel.json
+  every_n_validations: 1
+  visual_scene_count: 2
+  reference_chunk_size: 0
+  reference_bank: /home/huachen/projects/Instant3D-codebook/ASE_front_fix_20261027/release/reference/ase_real_validation_orbit.meta.pt
+  reference_appearance: textured_rgb
+  reference_bank_sha256: 8d0f9f3ade72352316f93e3d7bef14416dbddb329855149efda2086da12470e6
+library_names:
+- ase
+- internscenes
+- worldsimready
+- scenesmith
+- procthor
+- robocasa
+- scan2cad
+reference_appearance_mixture:
+  enabled: true
+  white_probability: 0.5
+  sampling_unit: scene_candidate_all_three_views
+  evaluation_appearance: rgb
+  white_bank_paths:
+    '0': /home/huachen/projects/Instant3D-codebook/reference_white_mesh_orbit_20261029/ase/bank_0.meta.pt
+    '1': /home/huachen/projects/Instant3D-codebook/reference_white_mesh_orbit_20261029/internscenes/bank_1.meta.pt
+    '2': /home/huachen/projects/Instant3D-codebook/reference_white_mesh_orbit_20261029/worldsimready/bank_2.meta.pt
+    '3': /home/huachen/projects/Instant3D-codebook/reference_white_mesh_orbit_20261029/scenesmith/bank_3.meta.pt
+    '4': /home/huachen/projects/Instant3D-codebook/reference_white_mesh_orbit_20261029/procthor/bank_4.meta.pt
+    '5': /home/huachen/projects/Instant3D-codebook/reference_white_mesh_orbit_20261029/robocasa/bank_5.meta.pt
+    '6': /home/share/huachen/training_preparations/benchmark_mixed_scan2cad_scannetpp_20261103/scan2cad/reference/bank_6_white.meta.pt
+  white_patch_cache: /home/huachen/training_runs/samv224_giant_decoder49_8libs_scan2cad_scannetpp_mix50_b7_7gpu_200k_20261103/reference_patches/white
+source_loss_weights: {}
